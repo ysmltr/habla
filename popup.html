@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Habla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Habla!</div>
+  <div class="tabs">
+    <button class="tab active" onclick="showView('daily')">Flashcards</button>
+    <button class="tab" onclick="showView('defterim')">Sözlüğüm</button>
+  </div>
+</div>
+
+<!-- GÜNLÜK - FLASHCARD -->
+<div id="daily-view" class="view">
+
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-front">
+        <div class="fc-word" id="word-main"></div>
+      </div>
+      <div class="flashcard-back">
+        <div class="fc-back-word" id="word-real"></div>
+        <div class="fc-back-example" id="word-example"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" onclick="navigate(-1)">← önceki</button>
+    <span class="counter" id="counter"></span>
+    <button class="nav-btn" onclick="navigate(1)">sonraki →</button>
+  </div>
+</div>
+
+<!-- DEFTERİM -->
+<div id="defterim-view" class="view" style="display:none;">
+
+  <div class="sub-tabs">
+    <button class="sub-tab active" id="subtab-kelimelerim" onclick="showSubTab('kelimelerim')">Kelimelerim</button>
+    <button class="sub-tab" id="subtab-cumleler" onclick="showSubTab('cumleler')">Cümleler</button>
+    <button class="sub-tab" id="subtab-liste" onclick="showSubTab('liste')">1000 Kelime</button>
+  </div>
+
+  <!-- KELİMELERİM -->
+  <div id="sub-kelimelerim" class="sub-content">
+    <div class="add-form">
+      <input class="field" id="mine-word" placeholder="İspanyolca kelime..." />
+      <input class="field" id="mine-real" placeholder="Türkçe anlamı..." />
+      <input class="field" id="mine-example" placeholder="Örnek cümle (isteğe bağlı)" />
+      <button class="add-btn" onclick="addWord()">+ Kelime ekle</button>
+    </div>
+    <div id="kelimelerim-empty" class="empty-msg" style="display:none;">Henüz kelime eklemedin ↑</div>
+    <div id="kelimelerim-list" class="scroll-list"></div>
+  </div>
+
+  <!-- CÜMLELER -->
+  <div id="sub-cumleler" class="sub-content" style="display:none;">
+    <div class="add-form">
+      <input class="field" id="cumle-tr" placeholder="Türkçe cümle..." />
+      <input class="field" id="cumle-es" placeholder="İspanyolca karşılığı..." />
+      <button class="add-btn" onclick="addCumle()">+ Cümle ekle</button>
+    </div>
+    <div id="baslik-btns" class="chip-row"></div>
+    <div id="cumle-items" class="scroll-list"></div>
+  </div>
+
+  <!-- 1000 KELİME -->
+  <div id="sub-liste" class="sub-content" style="display:none;">
+    <input class="field" id="liste-search" placeholder="Kelime ara..." oninput="filterListe(this.value)" />
+    <div id="kategori-btns" class="chip-row"></div>
+    <div id="liste-items" class="scroll-list"></div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
